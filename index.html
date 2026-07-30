@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savannah — Beverage Stock Ordering</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="container top-row">
+    <div class="brand">
+      <img src="logo.svg" alt="Savannah logo">
+      <div>
+        <div class="brand-name">Savannah</div>
+        <div class="brand-tag">Beverage stock ordering</div>
+      </div>
+    </div>
+    <nav class="top-links">
+      <a href="#catalog">Catalog</a>
+      <a href="#how">How it works</a>
+      <a href="#" id="openCart">Orders</a>
+    </nav>
+    <button class="cart-btn" id="openCart">
+      Order <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Wholesale · Bulk case ordering</span>
+      <h1>Stock your bar the way you stock a <em>harvest</em>.</h1>
+      <p class="lead">
+        Savannah brings the case-by-case, stock-level discipline of agricultural
+        ordering to beer, wine, spirits and cider — so you always know what's
+        on the shelf and what's running low.
+      </p>
+      <div class="hero-ctas">
+        <a href="#catalog" class="btn btn-primary">Browse stock</a>
+        <a href="#how" class="btn btn-ghost">How ordering works</a>
+      </div>
+    </div>
+
+    <div class="pour-gauge">
+      <div class="gauge-label"><span>Cellar level</span><span>Live</span></div>
+      <div class="gauge-track">
+        <div class="gauge-fill" style="height:64%"></div>
+      </div>
+      <div class="gauge-rows">
+        <div class="gauge-row"><span>Beer</span><span>82 cases</span></div>
+        <div class="gauge-row"><span>Wine</span><span>44 cases</span></div>
+        <div class="gauge-row"><span>Spirits</span><span>27 cases</span></div>
+        <div class="gauge-row"><span>Cider</span><span>52 cases</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="catalog" class="container">
+  <div class="section-head">
+    <div>
+      <h2>Current stock</h2>
+      <p>Live case counts by SKU. Add what you need to this order — checkout settles straight to your linked bank account.</p>
+    </div>
+    <div class="filters" id="filterRow"></div>
+  </div>
+  <div class="catalog-grid" id="catalogGrid"></div>
+</section>
+
+<section id="how" class="container">
+  <div class="section-head">
+    <div>
+      <h2>How ordering works</h2>
+      <p>Three steps, same as any stock run — pick, confirm, pay.</p>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">01</div>
+      <h3>Build your order</h3>
+      <p>Add cases by SKU straight from live stock levels — no guessing what's actually on hand.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">02</div>
+      <h3>Review the total</h3>
+      <p>Your order drawer keeps a running subtotal, delivery fee, and grand total as you go.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">03</div>
+      <h3>Pay by card via Yoco</h3>
+      <p>Checkout runs through Yoco's secure card popup, settling into your connected bank account.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-row">
+    <div class="brand">
+      <img src="logo.svg" alt="Savannah logo" style="width:26px;height:26px;">
+      <span class="brand-name" style="font-size:1.05rem;">Savannah</span>
+    </div>
+    <div class="footer-note">Payments processed by Yoco · Settlement to your linked bank account</div>
+  </div>
+</footer>
+
+<!-- Cart drawer -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Your order</h3>
+    <button class="drawer-close" id="closeDrawer">&times;</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>Subtotal</span><span id="cartSubtotal">R 0.00</span></div>
+    <div class="total-row"><span>Delivery</span><span id="cartDelivery">R 0.00</span></div>
+    <div class="total-row grand"><span>Total</span><span id="cartTotal">R 0.00</span></div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Pay with Yoco</button>
+    <div class="yoco-mark">🔒 Secured checkout · Yoco</div>
+  </div>
+</aside>
+
+<!-- Checkout modal -->
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal">
+    <h3>Pay with Yoco</h3>
+    <p class="sub">You'll be asked for your card details in Yoco's secure popup.</p>
+    <div class="modal-status" id="checkoutStatus">Ready when you are.</div>
+    <button class="btn btn-primary" id="payNowBtn" style="width:100%;justify-content:center;">Enter card details</button>
+    <button class="modal-close-btn" id="modalClose">Close</button>
+  </div>
+</div>
+
+<script src="https://js.yoco.com/sdk/v1/yoco-sdk-web.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
