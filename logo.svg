@@ -1,0 +1,34 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Savannah">
+  <defs>
+    <linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0A63F"/>
+      <stop offset="100%" stop-color="#C17A2E"/>
+    </linearGradient>
+    <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0A63F"/>
+      <stop offset="100%" stop-color="#8A4A2E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- sun disc -->
+  <circle cx="60" cy="46" r="26" fill="url(#sunGrad)"/>
+
+  <!-- bottle silhouette cut from the sun, neck rising like a horizon marker -->
+  <path d="M53 20 L53 12 Q53 8 57 8 L63 8 Q67 8 67 12 L67 20
+           L71 34 L71 96 Q71 104 63 104 L57 104 Q49 104 49 96 L49 34 Z"
+        fill="#241A13"/>
+
+  <!-- liquid fill inside bottle, "pour line" signature -->
+  <path d="M52 50 L68 50 L68.5 96 Q68.5 101 63 101 L57 101 Q51.5 101 51.5 96 Z" fill="url(#liquidGrad)"/>
+
+  <!-- grass blades / savanna line -->
+  <g fill="#6D7A5A">
+    <path d="M10 108 Q18 92 14 76 Q22 92 20 108 Z"/>
+    <path d="M24 108 Q30 88 24 70 Q34 88 32 108 Z"/>
+    <path d="M96 108 Q90 88 96 70 Q86 88 88 108 Z"/>
+    <path d="M110 108 Q102 92 106 76 Q98 92 100 108 Z"/>
+  </g>
+
+  <!-- ground line -->
+  <rect x="6" y="108" width="108" height="4" rx="2" fill="#241A13"/>
+</svg>
